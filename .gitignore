@@ -1,0 +1,16 @@
+# Eclipse workspace data
+**/.metadata/
+
+# Build output
+**/target/
+**/dist/
+
+# Downloaded libraries
+**/node_modules/
+
+# Secrets
+**/.env
+**/.env.*
+
+# Logs
+*.log
