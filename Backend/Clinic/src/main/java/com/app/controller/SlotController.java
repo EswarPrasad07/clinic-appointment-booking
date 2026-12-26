@@ -1,5 +1,6 @@
 package com.app.controller;
-
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import com.app.dto.SlotDtos.SlotRequest;
 import com.app.dto.SlotDtos.SlotResponse;
 import com.app.service.SlotService;
@@ -32,5 +33,9 @@ public class SlotController {
     @GetMapping
     public List<SlotResponse> getMySlots(Principal principal) {
         return slotService.getMySlots(principal.getName());
+    }
+    @DeleteMapping("/{id}")
+    public void deleteSlot(Principal principal, @PathVariable("id") Long id) {
+        slotService.deleteSlot(principal.getName(), id);
     }
 }

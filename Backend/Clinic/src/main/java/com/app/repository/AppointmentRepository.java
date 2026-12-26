@@ -29,4 +29,5 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
     @Query("update Appointment a set a.status = com.app.model.Appointment.Status.CANCELLED "
             + "where a.id = :id and a.status = com.app.model.Appointment.Status.BOOKED")
     int markCancelled(@Param("id") Long id);
+    boolean existsBySlotIdAndStatus(Long slotId, Appointment.Status status);
 }

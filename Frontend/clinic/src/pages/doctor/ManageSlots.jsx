@@ -7,6 +7,21 @@ export default function ManageSlots() {
   const [form, setForm] = useState({ startTime: "", endTime: "" });
   const [message, setMessage] = useState("");
 
+  const deleteSlot = async (id) => {
+  if (!window.confirm("Delete this slot?")) return;
+  try {
+    await api.delete(`/api/doctor/slots/${id}`);
+    setMessage("Slot deleted");
+  } catch (err) {
+    setMessage(
+      err.response?.status === 409
+        ? "This slot is booked or has booking history"
+        : "Could not delete slot"
+    );
+  }
+  loadSlots();
+};
+
   const loadSlots = () =>
     api
       .get("/api/doctor/slots")
@@ -207,31 +222,41 @@ export default function ManageSlots() {
                     </div>
 
                     <div>
-                      <p className="text-sm font-semibold text-slate-800">
-                        {new Date(s.startTime).toLocaleString()} to{" "}
-                        {new Date(s.endTime).toLocaleTimeString()}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-400">
-                        Appointment time slot
-                      </p>
-                    </div>
+  <div className="flex flex-wrap items-center gap-3">
+    <p className="text-sm font-semibold text-slate-800">
+      {new Date(s.startTime).toLocaleString()} to{" "}
+      {new Date(s.endTime).toLocaleTimeString()}
+    </p>
+
+    {!s.booked && (
+      <button
+        onClick={() => deleteSlot(s.id)}
+        className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50"
+      >
+        Delete
+      </button>
+    )}
+  </div>
+
+  <p className="mt-1 text-xs text-slate-400">
+    Appointment time slot
+  </p>
+</div>
                   </div>
 
-                  <span
-                    className={`inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold ${
-                      s.booked
-                        ? "bg-amber-50 text-amber-700"
-                        : "bg-emerald-50 text-emerald-700"
-                    }`}
-                  >
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        s.booked ? "bg-amber-500" : "bg-emerald-500"
-                      }`}
-                    />
-                    {s.booked ? "Booked" : "Free"}
-                  </span>
+                 <span
+  className={`rounded-full px-3 py-1 text-xs font-bold ${
+    s.status === "FREE"
+      ? "bg-emerald-50 text-emerald-700"
+      : s.status === "BOOKED"
+      ? "bg-amber-50 text-amber-700"
+      : "bg-blue-50 text-blue-700"
+  }`}
+>
+  {s.status}
+</span>
                 </li>
+                
               ))}
             </ul>
           )}

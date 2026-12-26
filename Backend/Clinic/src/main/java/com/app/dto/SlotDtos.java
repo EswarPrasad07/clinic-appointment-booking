@@ -12,6 +12,7 @@ public class SlotDtos {
             @NotNull @Future LocalDateTime endTime) {
     }
 
-    public record SlotResponse(Long id, LocalDateTime startTime, LocalDateTime endTime, boolean booked) {
-    }
+    public record SlotResponse(Long id, LocalDateTime startTime, LocalDateTime endTime,
+            boolean booked, String status) {
+}
 }

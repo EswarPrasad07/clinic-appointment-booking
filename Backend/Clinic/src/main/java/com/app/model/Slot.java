@@ -32,4 +32,7 @@ public class Slot {
 
     @Column(nullable = false)
     private boolean booked = false;
+    
+    @Column(nullable = false)
+    private boolean deleted = false;
 }
