@@ -1,5 +1,5 @@
 package com.app.config;
-
+import org.springframework.beans.factory.annotation.Value;
 import com.app.security.JwtAuthFilter;
 import com.app.security.JwtService;
 import org.springframework.context.annotation.Bean;
@@ -44,8 +44,10 @@ public class SecurityConfig {
     }
 
     @Bean
-    CorsConfigurationSource corsConfigurationSource() {
+    CorsConfigurationSource corsConfigurationSource(@Value("${app.cors.origin}") String origin) {
         CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of(origin));
+        // keep the remaining lines as they are
         config.setAllowedOrigins(List.of("http://localhost:5173"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
