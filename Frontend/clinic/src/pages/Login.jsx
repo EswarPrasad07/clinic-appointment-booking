@@ -9,6 +9,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [submitt,setSubmtt]=useState(false);
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -16,9 +17,11 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setSubmtt(true);
 
     try {
       const res = await api.post("/api/auth/login", form);
+          
       login(res.data);
       navigate("/");
     } catch (err) {
@@ -27,6 +30,9 @@ export default function Login() {
           ? "Wrong email or password"
           : "Login failed. Try again."
       );
+    }
+    finally{
+      setSubmtt(false);
     }
   };
 
@@ -47,31 +53,6 @@ export default function Login() {
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-white/5" />
-
-          {/* Logo */}
-          {/* <div className="relative z-10 flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#087e9f]">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </div>
-
-            <div>
-              <h2 className="text-xl font-bold leading-tight">Clinic</h2>
-              <p className="mt-0.5 text-[9px] tracking-[2px] text-cyan-100">
-                HEALTHCARE PORTAL
-              </p>
-            </div>
-          </div> */}
 
           {/* Content */}
           <div className="relative z-10 max-w-sm">
@@ -239,9 +220,9 @@ export default function Login() {
               {/* Submit */}
               <button
                 type="submit"
-                className="mt-1 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#087e9f] to-[#086a91] text-[13px] font-semibold text-white shadow-md shadow-cyan-800/15 transition hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0"
-              >
-                Sign In
+                disabled={submitt}
+                className="mt-1 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#087e9f] to-[#086a91] text-[13px] font-semibold text-white shadow-md shadow-cyan-800/15 transition hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 disabled:opacity-60 disabled:pointer-events-none"              >
+                {submitt?<span>Signing in...</span>:<span>Sign in</span>}
 
                 <svg
                   width="17"
